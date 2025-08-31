@@ -1,15 +1,576 @@
 /* PC */
 @media (min-width: 992px) {
+    .mobile-header {
+        display: none;
+    }
 }
 
 /* Tablet & Mobile */
 @media (max-width: 991.98px) {
+    /* 1. Ẩn navbar của phần header đi */
+    .navbar {
+        display: none;
+    }
+
+    /* 2. Căn lại phần logo cho header */
+    .header-top {
+        position: relative;
+    }
+
+    .header__logo {
+        position: absolute;
+        left: 50%;
+        translate: -50% -50%;
+    }
+
+    /* 3. Tạo hình menu cho mobile header */
+    .icon__menu {
+        width: 28px;
+        color: #161c2d;
+        position: absolute;
+        top: 30px;
+        left: 42px;
+    }
+
+    /* 4. Tạo lớp phụ cho màn hình */
+    .menu-overlay {
+        background-color: rgba(204, 204, 204, 0.3);
+        inset: 0;
+        position: fixed;
+        z-index: 1;
+        /* Với điều kiện bình thường thì ta ẩn đi khỏi giao diện */
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.5s;
+    }
+
+    /* 5. Kiểm tra xem menu overlay có được checked không */
+    .menu-checkbox:checked ~ .menu-overlay {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* 6. Tạo menu drawer cho menu mobile */
+    .menu-drawer {
+        position: fixed;
+        z-index: 2;
+        background-color: #a39cfa;
+        inset: 0 40% 0 0;
+        transform: translateX(-100%);
+        transition: 0.5s;
+        padding: 50px;
+    }
+
+    /* 7. Kiểm tra xem menu drawer có được checked không */
+    .menu-checkbox:checked ~ .menu-drawer {
+        transform: translateX(0);
+    }
+
+    /* 8. code cho menu drawer top */
+    .close__menu {
+        width: 28px;
+        color: #161c2d;
+        cursor: pointer;
+    }
+
+    .menu-drawer__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    #navbar__list--mobile {
+        margin-top: 25px;
+    }
+
+    .navbar__link {
+        display: block;
+        font-size: 2rem;
+        color: #fff;
+    }
+
+    .navbar__link:hover {
+        background: #fff;
+        color: #161c2d;
+    }
+
+    /* Khối hero */
+    .hero__image--img {
+        width: 100%;
+    }
+
+    .hero__content {
+        width: 90%;
+    }
+
+    /* Khối feature */
+
+    .feature__row {
+        grid-template-columns: 1fr;
+        width: 90%;
+    }
+
+    .feature__item {
+        width: 90%;
+        display: flex;
+        align-items: flex-start;
+        gap: 30px;
+    }
+
+    .feature__heading {
+        margin: 0 0 20px;
+    }
+
+    /* Khối content */
+    .content {
+        padding: 98px 12px 106px;
+    }
+
+    .content__list {
+        gap: 25px;
+    }
+
+    .content__img {
+        width: 100%;
+    }
+
+    .content__left {
+        width: 90%;
+    }
+
+    /* Khối facts */
+    .facts__row {
+        width: 100%;
+        gap: 25px;
+    }
+
+    .facts__heading {
+        margin-right: 18px;
+    }
+
+    /* Khối content 2nd */
+    .content-2nd__img {
+        width: 100%;
+    }
+
+    .content-2nd__item {
+        max-width: 100%;
+    }
+
+    .content-2nd__row {
+        margin-top: 50px;
+        width: 100%;
+        gap: 30px;
+    }
+
+    .content-2nd__list {
+        width: 80%;
+    }
+
+    /* Khối testimonial */
+    .testimonial__desc {
+        max-width: 90%;
+        margin: 0 auto 23px;
+    }
+
+    /* Khối pricing */
+    .pricing__row {
+        grid-template-columns: 1fr;
+        column-gap: 0;
+        row-gap: 20px;
+    }
+
+    .plan-card {
+        max-width: 40%;
+        margin: 0 auto;
+    }
+
+    .pricing__desc {
+        margin: 0 auto 50px;
+    }
+
+    /* Khối faq */
+    .faq {
+        padding: 95px 30px 0;
+    }
+
+    .faq__list {
+        row-gap: 20px;
+        margin-bottom: 40px;
+    }
+
+    .faq__row {
+        column-gap: 25px;
+        row-gap: 25px;
+        grid-template-columns: 1fr;
+    }
+
+    /* Khối cta */
+    .cta__row {
+        width: 100%;
+    }
+
+    .cta__heading {
+        white-space: nowrap;
+    }
 }
 
 /* Tablet */
 @media (min-width: 768px) and (max-width: 991.98px) {
+    /* Khối footer */
+    .footer {
+        padding: 121px 15px 100px;
+    }
+
+    .footer__row {
+        row-gap: 25px;
+        grid-template-columns: 261px 144px 125px;
+        justify-content: space-around;
+    }
+
+    .footer__link {
+        white-space: nowrap;
+    }
+
+    .show-on-mobile {
+        display: none;
+    }
 }
 
 /* Mobile */
-@media (min-width: 767.98px) {
+@media (max-width: 767.98px) {
+    .header-top__action {
+        display: none;
+    }
+
+    .icon__menu {
+        top: 12px;
+        left: 22px;
+        width: 23px;
+    }
+
+    .menu-drawer {
+        padding: 20px;
+    }
+
+    .navbar__link {
+        font-size: 1.6rem;
+    }
+
+    .menu-drawer .logo {
+        color: #fff;
+    }
+
+    .logo {
+        font-size: 2rem;
+    }
+
+    .close__menu {
+        width: 23px;
+        color: #fff;
+    }
+
+    .navbar__item {
+        list-style-type: none;
+    }
+
+    /* thêm vạch kẻ ngăn cta group */
+    .separate {
+        border-top: 1.5px solid #eee;
+        margin: 15px 0 10px;
+    }
+
+    /* Khối hero */
+    .hero {
+        padding-top: 60px;
+    }
+
+    .hero__image--img {
+        height: auto;
+    }
+
+    .hero__content {
+        width: 90%;
+    }
+
+    .hero__heading {
+        font-size: 3rem;
+        line-height: 1.2;
+    }
+
+    .hero__desc {
+        font-size: 1.4rem;
+        margin: 14px auto;
+    }
+
+    .hero__action {
+        max-width: 100%;
+        margin: 32px auto;
+        flex-direction: column;
+        row-gap: 15px;
+    }
+
+    .hero__action {
+        max-width: 227px;
+    }
+
+    .hero__media {
+        margin: 70px auto;
+    }
+
+    /* Khối feature */
+    .feature {
+        padding-top: 46px;
+        margin-top: 46px;
+    }
+
+    .feature__icon {
+        width: 34px;
+        height: 28px;
+    }
+
+    .feature__heading {
+        font-size: 1.8rem;
+    }
+
+    .feature__desc {
+        font-size: 1.4rem;
+    }
+
+    /* Khối content */
+    .content {
+        padding: 65px 5px 70px;
+    }
+
+    .content__list {
+        gap: 15px;
+    }
+
+    .content__img {
+        height: auto;
+    }
+
+    .content__left {
+        width: 100%;
+    }
+
+    .content__heading {
+        font-size: 2.3rem;
+        line-height: 1.23;
+    }
+
+    .content__desc {
+        font-size: 1.4rem;
+    }
+
+    .content__action--btn {
+        max-width: 227px;
+    }
+
+    /* Khối facts */
+    .facts__row {
+        grid-template-columns: 250px;
+    }
+
+    .facts__heading {
+        font-size: 3.4rem;
+    }
+
+    .facts__desc {
+        font-size: 1.6rem;
+    }
+
+    /* Khối content 2nd */
+    .content-2nd__heading {
+        font-size: 2.7rem;
+    }
+
+    .content-2nd__desc {
+        font-size: 1.6rem;
+        margin: 12px auto;
+        line-height: 1.4;
+        max-width: 90%;
+    }
+
+    .content-2nd__row {
+        margin-top: 25px;
+        gap: 15px;
+    }
+
+    .content-2nd__media {
+        display: none;
+    }
+
+    .content-2nd__list {
+        width: 100%;
+        row-gap: 25px;
+        grid-template-rows: 1fr;
+    }
+
+    /* Khối testimonial */
+    .testimonial {
+        margin-top: 40px;
+        padding: 80px 0px 65px;
+    }
+
+    .testimonial__img {
+        height: 58px;
+        width: 58px;
+    }
+
+    .testimonial__row {
+        width: 100%;
+    }
+
+    .testimonial__heading {
+        font-size: 1.8rem;
+        margin: 26px 0 14px;
+    }
+
+    .testimonial__desc {
+        font-size: 1.4rem;
+        line-height: 1.4;
+        margin: 0 auto 15px;
+    }
+
+    .testimonial__name {
+        font-size: 1.5rem;
+        line-height: 1.5;
+    }
+
+    .testimonial__job {
+        font-size: 1.4rem;
+        line-height: 1.5;
+    }
+
+    /* Khối pricing */
+    .pricing {
+        padding: 70px 0px 90px;
+    }
+
+    .pricing__heading {
+        font-size: 2.7rem;
+        margin-bottom: 12px;
+    }
+
+    .pricing__desc {
+        font-size: 1.6rem;
+        max-width: 90%;
+        line-height: 1.52;
+        margin: 0 auto 30px;
+    }
+
+    .plan-card {
+        max-width: 80%;
+    }
+
+    .plan-card__pricing {
+        font-size: 3.4rem;
+    }
+
+    .plan-card__desc {
+        font-size: 1.5rem;
+    }
+
+    .font__desc-2nd {
+        font-size: 1.4rem;
+        margin: 25px auto 38px;
+    }
+
+    .plan-card__btn {
+        min-width: 100%;
+    }
+
+    /* Khối faq */
+    .faq {
+        padding: 70px 15px 0;
+    }
+
+    .faq__image {
+        width: 23px;
+        height: 23px;
+    }
+
+    .faq__content--heading {
+        font-size: 1.8rem;
+        margin-bottom: 12px;
+    }
+
+    .faq__content--desc {
+        font-size: 1.4rem;
+        margin-bottom: 18px;
+    }
+
+    .faq__action--btn {
+        font-size: 1.5rem;
+    }
+
+    .faq__text {
+        font-size: 1.5rem;
+    }
+
+    /* Khối cta */
+    .cta {
+        padding: 40px 15px 70px;
+    }
+
+    .cta__row {
+        flex-direction: column;
+        row-gap: 35px;
+    }
+
+    .cta__content {
+        width: 100%;
+    }
+
+    .cta__heading {
+        font-size: 2.7rem;
+        margin-bottom: 14px;
+    }
+
+    .cta__desc {
+        font-size: 1.4rem;
+        line-height: 1.5;
+    }
+
+    .cta__action--learn-more {
+        font-size: 1.6rem;
+        line-height: 1.5;
+    }
+
+    /* Khối footer */
+    .footer {
+        padding: 70px 15px 80px;
+    }
+
+    .footer__row {
+        grid-template-columns: 1fr 0.8fr;
+        column-gap: 25px;
+        row-gap: 15px;
+        justify-content: space-between;
+    }
+
+    .footer__column:nth-of-type(2) {
+        display: none;
+    }
+
+    .footer__logo {
+        font-size: 2.3rem;
+        margin-bottom: 23px;
+    }
+
+    .footer__desc {
+        font-size: 1.4rem;
+        margin-bottom: 24px;
+    }
+
+    .footer__title {
+        margin-bottom: 5px;
+        font-size: 1.4rem;
+    }
+
+    .footer__link {
+        font-size: 1.6rem;
+        line-height: 1.9;
+    }
 }

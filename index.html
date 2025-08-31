@@ -58,11 +58,11 @@
             <div class="header-top">
                 <!-- logo -->
                 <div class="header-top__logo">
-                    <a href="./" class="logo">Brainwave.io</a>
+                    <a href="./" class="logo header__logo">Brainwave.io</a>
                 </div>
                 <!-- nav -->
                 <nav class="navbar">
-                    <ul class="navbar__list">
+                    <ul class="navbar__list" id="navbar__list--pc">
                         <li class="navbar__item">
                             <a href="#!" class="navbar__link">Demos</a>
                         </li>
@@ -112,6 +112,59 @@
         </div>
     </header>
 
+    <!-- Tablet/Mobile header -->
+    <div class="mobile-header">
+        <!-- Tablet/Mobile menu -->
+        <input type="checkbox" id="menu-checkbox" name="menu-checkbox"
+               class="menu-checkbox" hidden>
+        <label for="menu-checkbox">
+            <svg class="icon__menu" xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 448 512">
+                <path fill="currentColor"
+                      d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z" />
+            </svg>
+        </label>
+
+        <!-- overlay -->
+        <label for="menu-checkbox" class="menu-overlay"></label>
+
+        <!-- menu content -->
+        <div class="menu-drawer">
+            <!-- menu top -->
+            <div class="menu-drawer__top">
+                <!-- logo -->
+                <a href="./" class="logo">Brainwave.io</a>
+                <!-- icon close menu -->
+                <label for="menu-checkbox">
+                    <svg class="close__menu" xmlns="http://www.w3.org/2000/svg"
+                         viewBox="0 0 512 512">
+                        <path fill="currentColor"
+                              d="M256 512a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM167 167c9.4-9.4 24.6-9.4 33.9 0l55 55 55-55c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-55 55 55 55c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-55-55-55 55c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l55-55-55-55c-9.4-9.4-9.4-24.6 0-33.9z" />
+                    </svg>
+                </label>
+            </div>
+
+            <!-- nav mobile -->
+            <ul id="navbar__list--mobile"></ul>
+            <!-- Sử dụng js để copy code -->
+            <script>
+                const navPC = document.querySelector("#navbar__list--pc");
+                const navMobile = document.querySelector("#navbar__list--mobile");
+                // sao chép
+                navMobile.innerHTML = navPC.innerHTML;
+            </script>
+
+            <!-- separate ngăn cách -->
+            <div class="separate"></div>
+            <!-- cta action -->
+            <div class="show-on-mobile">
+                <li class="navbar__item">
+                    <a href="#!" class="navbar__link">Get started free</a>
+                </li>
+            </div>
+        </div>
+    </div>
+
     <!-- main -->
     <main>
         <!-- feature -->
@@ -122,31 +175,37 @@
                     <!-- item 1 -->
                     <section class="feature__item">
                         <img src="./assets/icon/code.svg" alt="" class="feature__icon">
-                        <h3 class="feature__heading">Project management</h3>
-                        <p class="feature__desc">With lots of unique blocks, you can
-                            easily build a page without coding. Build your next
-                            landing
-                            page.</p>
+                        <div class="feature__item--content">
+                            <h3 class="feature__heading">Project management</h3>
+                            <p class="feature__desc">With lots of unique blocks, you can
+                                easily build a page without coding. Build your next
+                                landing
+                                page.</p>
+                        </div>
                     </section>
                     <!-- item 2 -->
                     <section class="feature__item">
                         <img src="./assets/icon/countdown-2.svg" alt=""
                              class="feature__icon">
-                        <h3 class="feature__heading">Time tracking</h3>
-                        <p class="feature__desc">With lots of unique blocks, you can
-                            easily build a page without coding. Build your next
-                            landing
-                            page.</p>
+                        <div class="feature__item--content">
+                            <h3 class="feature__heading">Time tracking</h3>
+                            <p class="feature__desc">With lots of unique blocks, you can
+                                easily build a page without coding. Build your next
+                                landing
+                                page.</p>
+                        </div>
                     </section>
                     <!-- item 3 -->
                     <section class="feature__item">
                         <img src="./assets/icon/smartphone.svg" alt=""
                              class="feature__icon">
-                        <h3 class="feature__heading">Beautiful mobile app</h3>
-                        <p class="feature__desc">With lots of unique blocks, you can
-                            easily build a page without coding. Build your next
-                            landing
-                            page.</p>
+                        <div class="feature__item--content">
+                            <h3 class="feature__heading">Beautiful mobile app</h3>
+                            <p class="feature__desc">With lots of unique blocks, you can
+                                easily build a page without coding. Build your next
+                                landing
+                                page.</p>
+                        </div>
                     </section>
                 </div>
             </div>
